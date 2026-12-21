@@ -38,7 +38,7 @@ export default function Landing() {
   return (
     <div className="relative min-h-screen bg-surface text-on-surface overflow-x-hidden">
       <ReactiveGrid enabled />
-      <header data-no-trail className="relative z-20 flex items-center justify-between px-6 md:px-12 h-20">
+      <header className="relative z-20 flex items-center justify-between px-6 md:px-12 h-20">
         <Link to="/" className={`font-headline text-headline-md ${focus}`}>WATCHTOWER</Link>
         <nav aria-label="Primary" className="flex gap-5 md:gap-8 font-body text-body-md text-on-surface-variant">
           {NAV.map((x, i) => (
@@ -51,7 +51,7 @@ export default function Landing() {
         <div className="wt-globe-in pointer-events-none md:pointer-events-auto absolute right-[-18vw] md:right-[-6vw] top-1/2 -translate-y-1/2 opacity-25 md:opacity-100">
           <Globe nodes={nodes} selected={null} onSelect={() => {}} style={{ width: "min(118vh, 78vw)", aspectRatio: "1 / 1", touchAction: "pan-y" }} />
         </div>
-        <div data-no-trail className="relative z-10 px-6 md:px-12 pb-16 md:pb-24 max-w-[44rem]">
+        <div className="relative z-10 px-6 md:px-12 pb-16 md:pb-24 max-w-[44rem]">
           <h1 className="font-display text-[clamp(2.5rem,6.2vw,5rem)] leading-[1.04] tracking-[-0.02em] text-balance">
             A record of what was reported, and how well it was recorded.
           </h1>
@@ -70,7 +70,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section data-no-trail className="relative z-10 border-t border-outline-variant px-6 md:px-12 py-24 md:py-32">
+      <section className="relative z-10 border-t border-outline-variant px-6 md:px-12 py-24 md:py-32">
         <h2 className="font-display text-headline-lg">What these records can and can't say</h2>
         <p className="mt-8 max-w-[40rem] font-display text-[1.375rem] leading-[1.6] text-on-surface-variant min-h-[10rem]">
           {c ? (
@@ -94,7 +94,7 @@ export default function Landing() {
         </Link>
       </section>
 
-      <footer data-no-trail className="relative z-10 border-t border-outline-variant px-6 md:px-12 py-8 font-body text-body-sm text-on-surface-variant max-w-[56rem]">
+      <footer className="relative z-10 border-t border-outline-variant px-6 md:px-12 py-8 font-body text-body-sm text-on-surface-variant max-w-[56rem]">
         {attribution ? <p>{attribution}</p> : null}
         <p className="mt-2">Open source. Runs on your computer. Nothing here is sent to an outside service.</p>
       </footer>

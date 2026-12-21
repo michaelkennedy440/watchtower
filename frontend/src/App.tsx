@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import Landing from "./pages/Landing";
 import Layout from "./components/Layout";
 import Archive from "./pages/Archive";
 import Intelligence from "./pages/Intelligence";
@@ -9,8 +10,9 @@ import Assistant from "./pages/Assistant";
 export default function App() {
   return (
     <Routes>
+      <Route index element={<Landing />} />
       <Route element={<Layout />}>
-        <Route index element={<Observatory />} />
+        <Route path="observatory" element={<Observatory />} />
         <Route path="archive" element={<Archive />} />
         <Route path="intelligence" element={<Intelligence />} />
         <Route path="sources" element={<Sources />} />

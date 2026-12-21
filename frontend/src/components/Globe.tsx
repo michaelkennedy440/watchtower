@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { project } from "../lib/projection";
 
 export interface GlobeNode {
@@ -13,6 +13,7 @@ interface Props {
   nodes: GlobeNode[];
   selected: string | null;
   onSelect: (code: string) => void;
+  style?: CSSProperties;
 }
 
 const SIZE = 720;
@@ -25,7 +26,7 @@ const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)
  * Orthographic dot-globe. Each node sits at the mean of a state's approximate (state-level) coordinates and is sized by
  * record count. Nodes are labels for states, not event locations.
  */
-export default function Globe({ nodes, selected, onSelect }: Props) {
+export default function Globe({ nodes, selected, onSelect, style }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const view = useRef({ lon0: -98, target: null as number | null, drag: null as null | { x: number; lon: number; moved: boolean } });
   const props = useRef({ nodes, selected, onSelect });
@@ -142,7 +143,7 @@ export default function Globe({ nodes, selected, onSelect }: Props) {
   return (
     <canvas
       ref={ref}
-      style={{ width: "min(100%, 64vh)", maxWidth: 640, aspectRatio: "1 / 1", touchAction: "none" }}
+      style={style ?? { width: "min(100%, 64vh)", maxWidth: 640, aspectRatio: "1 / 1", touchAction: "none" }}
       className="cursor-grab active:cursor-grabbing"
       aria-label="Globe of record counts by US state. Nodes mark the mean approximate coordinates of each state, not event locations."
       onPointerDown={(e) => {

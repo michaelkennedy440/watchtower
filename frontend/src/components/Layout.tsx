@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { api } from "../api/client";
 import { useAsync } from "../api/useAsync";
 import { fmtInt, yearRange } from "../lib/format";
@@ -15,7 +15,7 @@ const NAV = [
 
 export default function Layout() {
   const meta = useAsync(api.meta, "meta");
-  const onObservatory = useLocation().pathname === "/";
+  const onObservatory = useLocation().pathname === "/observatory";
   const [trail, setTrail] = useState(() => localStorage.getItem("wt-trail") !== "off");
   useEffect(() => localStorage.setItem("wt-trail", trail ? "on" : "off"), [trail]);
   const m = meta.data;
@@ -27,7 +27,7 @@ export default function Layout() {
       <aside className="w-14 md:w-56 shrink-0 border-r border-outline-variant bg-surface-container-lowest flex flex-col">
         <div className="flex items-center gap-gutter-md px-gutter-md h-14 border-b border-outline-variant">
           <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
-          <span className="hidden md:inline font-headline text-headline-md">WATCHTOWER</span>
+          <Link to="/" className="hidden md:inline font-headline text-headline-md">WATCHTOWER</Link>
         </div>
         <nav aria-label="Primary" className="flex flex-col gap-gutter-xs p-gutter-sm">
           {NAV.map((n) => (

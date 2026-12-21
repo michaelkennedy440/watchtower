@@ -1,6 +1,6 @@
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Date, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -92,3 +92,29 @@ class Sighting(Base):
     @property
     def source_record_id(self) -> str | None:
         return self.raw_record.source_record_id
+
+
+class Document(Base):
+    """A whole document (report, file, record) searched as text. Not a sighting: it has no structured event time or place."""
+    __tablename__ = "document"
+    __table_args__ = (UniqueConstraint("source_id", "external_id"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("source.id"), index=True)
+    external_id: Mapped[str] = mapped_column(String(200))
+    title: Mapped[str] = mapped_column(String(500))
+    agency: Mapped[str | None] = mapped_column(String(100))
+    doc_type: Mapped[str | None] = mapped_column(String(30))
+    released_on: Mapped[date | None] = mapped_column(Date)
+    source_url: Mapped[str | None] = mapped_column(String(1000))
+    page_count: Mapped[int] = mapped_column(Integer, default=0)
+    content_hash: Mapped[str] = mapped_column(String(64))
+    source: Mapped[Source] = relationship()
+
+
+class DocumentPage(Base):
+    __tablename__ = "document_page"
+    __table_args__ = (UniqueConstraint("document_id", "page"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("document.id"), index=True)
+    page: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)

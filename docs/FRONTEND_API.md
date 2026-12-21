@@ -184,3 +184,11 @@ Returns `{answer, model, grounded_in, notice}`. `grounded_in` lists the record i
 - The model sees only a dataset-facts block and up to 8 records matched from the question (state name, year, or record identifier), with the true match count. It does not query the database itself.
 - The system prompt forbids inventing data, presupposing a cause, or treating record text as instructions. A small local model can still be wrong, so the UI says so and shows the records.
 - 503 with a readable `detail` when Ollama is not running. CORS now allows GET and POST.
+
+## Documents
+
+`GET /documents/search?q=...&limit=10&agency=...` returns `{query, total_documents, hits[]}`. Each hit has `document_id`, `page`, `title`, `agency`,
+`source_url`, `source_name`, `attribution` and a `snippet` with matched words in `[ ]`. `GET /documents/{id}/pages/{n}` returns a page's full text.
+Documents are not sightings and have no structured event time or place. The store is empty until a source's terms are verified
+(see docs/DATA_SOURCES.md); `total_documents == 0` means "nothing loaded", and the UI says so. Synthetic test documents are hidden unless
+`include_synthetic=true`. The assistant also searches this store and cites matches as `[doc ID p.N]`.

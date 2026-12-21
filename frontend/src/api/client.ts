@@ -39,6 +39,7 @@ export const api = {
   seasonality: (f: Filters = {}) => get<S["Seasonality"]>("/analysis/seasonality", { ...f }),
   perCapita: (f: Filters = {}) => get<S["PerCapita"]>("/analysis/per-capita", { ...f }),
   readiness: (f: Filters = {}) => get<S["Readiness"]>("/analysis/readiness", { ...f }),
+  documents: (q: string) => get<S["DocumentSearch"]>("/documents/search", { q }),
   runs: () => get<S["IngestRunOut"][]>("/ingest/runs"),
 };
 

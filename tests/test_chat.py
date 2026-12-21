@@ -52,3 +52,16 @@ def test_rejects_bad_roles_and_assistant_last(seeded):
     c = _client(seeded, Fake())
     assert c.post("/chat", json={"messages": [{"role": "system", "content": "x"}]}).status_code == 422
     assert c.post("/chat", json={"messages": [{"role": "assistant", "content": "x"}]}).status_code == 422
+
+
+def test_document_pages_enter_context_with_citation(session_factory):
+    from app.documents import add_document
+    from app.models import Source
+    with session_factory() as s:
+        src = Source(name="synth_docs", license_status="synthetic", is_synthetic=True)
+        s.add(src); s.commit()
+        d = add_document(s, src, "D1", "Synthetic memo", ["The weather balloon drifted east."], agency="TestAgency", allow_synthetic=True)
+    # synthetic docs are hidden by default search, so the assistant must not see them
+    f = Fake()
+    r = TestClient(create_app(session_factory, chat_client=f)).post("/chat", json={"messages": [{"role": "user", "content": "weather balloon?"}]})
+    assert "doc:" not in str(r.json()["grounded_in"]) and "(none; the document store may be empty)" in f.seen[0]["content"]

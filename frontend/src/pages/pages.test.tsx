@@ -88,3 +88,25 @@ describe("Assistant", () => {
     expect(await screen.findByText(/Is Ollama running/)).toBeTruthy();
   });
 });
+
+describe("Documents", () => {
+  it("explains why nothing is loaded when the store is empty", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ query: "x", total_documents: 0, hits: [] }), { status: 200 })));
+    const { default: Documents } = await import("./Documents");
+    render(<MemoryRouter><Documents /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText("Search documents"), { target: { value: "balloon" } });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(await screen.findByText(/No documents are loaded yet/)).toBeTruthy();
+  });
+
+  it("shows hits with document, page and source", async () => {
+    const hit = { document_id: 1, page: 2, title: "Memo", agency: "Agency", source_url: null, source_name: "Src", attribution: null, snippet: "a [balloon] drifted" };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ query: "balloon", total_documents: 1, hits: [hit] }), { status: 200 })));
+    const { default: Documents } = await import("./Documents");
+    render(<MemoryRouter><Documents /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText("Search documents"), { target: { value: "balloon" } });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(await screen.findByText("Memo")).toBeTruthy();
+    expect(screen.getByText(/page 2/)).toBeTruthy();
+  });
+});

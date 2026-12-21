@@ -117,3 +117,19 @@ Thank you for keeping this archive open. I'm glad to answer questions or show yo
 
 [Your name]
 [Your email]
+
+## US government UAP document releases (war.gov PURSUE, NARA): rights check 2026-12-21
+
+Status: NOT VERIFIED. Nothing from these releases has been ingested.
+
+- war.gov (/UFO/, website policies, robots.txt) returned HTTP 403 to automated fetches. Its usage terms and crawl rules are unread.
+  Do not work around the block. Read https://www.war.gov/UFO/ and its website-policies page in a browser and record the wording here.
+- NARA (archives.gov/global-pages/privacy.html, reviewed 2026-10-16) says: "Generally, materials produced by Federal agencies are in the
+  public domain and may be reproduced without permission," but also that some holdings "may be subject to restrictions on use" (donor
+  agreements, third-party images, likenesses) and that NARA "cannot confirm copyright status for any item." So agency documents are
+  probably free to use, but individual items can carry exceptions. archives.gov robots.txt: crawl-delay 10, no rule on /catalog.
+- Hugging Face compilations of these releases (LightningRodLabs/war-gov-ufo-pursue-release-01, lilbeee/ufo) are tagged "license: other"
+  with no rights statement. Use the official files, not the compilers' copies or their machine-generated `inferred_*` columns.
+- The documents store (tables `document`, `document_page`, search at `/documents/search`) is built and tested on synthetic data only.
+  Flip a source to `license_status = verified` only after the terms above are read and recorded.
+

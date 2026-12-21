@@ -274,6 +274,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/documents/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search
+         * @description Full-text search over document pages. Each hit names its document, page and source so it can be checked.
+         */
+        get: operations["search_documents_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/documents/{document_id}/pages/{page}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Page */
+        get: operations["page_documents__document_id__pages__page__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -334,6 +371,34 @@ export interface components {
             /** Us States Covered */
             us_states_covered: number;
             field_completeness: components["schemas"]["FieldCompleteness"];
+        };
+        /** DocumentHit */
+        DocumentHit: {
+            /** Document Id */
+            document_id: number;
+            /** Page */
+            page: number;
+            /** Title */
+            title: string;
+            /** Agency */
+            agency: string | null;
+            /** Source Url */
+            source_url: string | null;
+            /** Source Name */
+            source_name: string;
+            /** Attribution */
+            attribution: string | null;
+            /** Snippet */
+            snippet: string;
+        };
+        /** DocumentSearch */
+        DocumentSearch: {
+            /** Query */
+            query: string;
+            /** Total Documents */
+            total_documents: number;
+            /** Hits */
+            hits: components["schemas"]["DocumentHit"][];
         };
         /** ExplainOut */
         ExplainOut: {
@@ -498,6 +563,23 @@ export interface components {
             ratio: number;
             /** Ratio Ci95 */
             ratio_ci95: number[];
+        };
+        /** PageOut */
+        PageOut: {
+            /** Document Id */
+            document_id: number;
+            /** Title */
+            title: string;
+            /** Page */
+            page: number;
+            /** Page Count */
+            page_count: number;
+            /** Text */
+            text: string;
+            /** Source Url */
+            source_url: string | null;
+            /** Attribution */
+            attribution: string | null;
         };
         /** PerCapita */
         PerCapita: {
@@ -1532,6 +1614,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChatReply"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_documents_search_get: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+                agency?: string | null;
+                include_synthetic?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentSearch"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    page_documents__document_id__pages__page__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: number;
+                page: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageOut"];
                 };
             };
             /** @description Validation Error */

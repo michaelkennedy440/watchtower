@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 
 from app.analysis.registry import default_explainers
-from app.api import analysis, chat, meta, sightings, stats
+from app.api import analysis, chat, documents, meta, sightings, stats
 from app.chat.ollama import OllamaClient
 from app.config import get_settings
 from app.db import make_engine, make_session_factory, migrate
@@ -37,6 +37,7 @@ def create_app(session_factory=None, explainers=None, cors_origins=None, chat_cl
     app.include_router(meta.router)
     app.include_router(analysis.router)
     app.include_router(chat.router)
+    app.include_router(documents.router)
     return app
 
 

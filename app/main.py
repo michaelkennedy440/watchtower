@@ -3,7 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 
 from app.analysis.registry import default_explainers
-from app.api import analysis, meta, sightings, stats
+from app.api import analysis, chat, meta, sightings, stats
+from app.chat.ollama import OllamaClient
 from app.config import get_settings
 from app.db import make_engine, make_session_factory, migrate
 
@@ -13,7 +14,7 @@ DESCRIPTION = (
 )
 
 
-def create_app(session_factory=None, explainers=None, cors_origins=None) -> FastAPI:
+def create_app(session_factory=None, explainers=None, cors_origins=None, chat_client=None) -> FastAPI:
     app = FastAPI(title="WATCHTOWER", description=DESCRIPTION, version="0.2.0")
     if session_factory is None:
         url = get_settings().database_url
@@ -21,10 +22,12 @@ def create_app(session_factory=None, explainers=None, cors_origins=None) -> Fast
         session_factory = make_session_factory(make_engine(url))
     app.add_middleware(
         CORSMiddleware, allow_origins=list(get_settings().cors_origins if cors_origins is None else cors_origins),
-        allow_methods=["GET"], allow_headers=["*"],
+        allow_methods=["GET", "POST"], allow_headers=["*"],
     )
     app.state.session_factory = session_factory
     app.state.explainers = default_explainers() if explainers is None else explainers
+    s = get_settings()
+    app.state.chat_client = chat_client or OllamaClient(s.ollama_url, s.ollama_model)
     @app.get("/", include_in_schema=False)
     def root():
         return RedirectResponse("/docs")
@@ -33,6 +36,7 @@ def create_app(session_factory=None, explainers=None, cors_origins=None) -> Fast
     app.include_router(stats.router)
     app.include_router(meta.router)
     app.include_router(analysis.router)
+    app.include_router(chat.router)
     return app
 
 

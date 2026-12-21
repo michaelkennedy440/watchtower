@@ -174,3 +174,13 @@ Top rates are small-population or military-heavy states (AK 2.6, NV 1.3, NM 1.1 
 ## Current data profile (2026-12-21)
 (analysis endpoints added the same day)
 7,468 US Project Blue Book catalog entries (1922-1969, mostly 1950s and 1960s), month-level dates for 99.8%, state-level coordinates, no shape, duration or narratives. Suitable for: state choropleth, yearly trend, per-state drill-down list with links to the National Archives record. Not suitable for: point maps, clustering, time-of-day or seasonal-by-day analysis, shape charts.
+
+## Assistant (local LLM)
+
+`POST /chat` with `{"messages": [{"role": "user"|"assistant", "content": "..."}]}` (last message must be the user's; max 40 messages, 2000 chars each).
+Returns `{answer, model, grounded_in, notice}`. `grounded_in` lists the record identifiers placed in the model's context; show them.
+
+- Runs on a local Ollama server only (`WATCHTOWER_OLLAMA_URL`, default `http://127.0.0.1:11434`; `WATCHTOWER_OLLAMA_MODEL`, default `gemma2:9b`). Nothing leaves the machine.
+- The model sees only a dataset-facts block and up to 8 records matched from the question (state name, year, or record identifier), with the true match count. It does not query the database itself.
+- The system prompt forbids inventing data, presupposing a cause, or treating record text as instructions. A small local model can still be wrong, so the UI says so and shows the records.
+- 503 with a readable `detail` when Ollama is not running. CORS now allows GET and POST.

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Sources from "./Sources";
@@ -65,5 +65,26 @@ describe("observatory", () => {
     HTMLCanvasElement.prototype.getContext = vi.fn(() => new Proxy({}, { get: () => () => ({ addColorStop() {} }), set: () => true })) as never;
     render(<MemoryRouter><Observatory /></MemoryRouter>);
     expect(await screen.findByRole("alert")).toHaveTextContent(/API is out of date/);
+  });
+});
+
+describe("Assistant", () => {
+  it("shows the model's answer and the records it was grounded in", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ answer: "Two records.", model: "m", grounded_in: ["US-BB-NAID-1"] }), { status: 200 })));
+    const { default: Assistant } = await import("./Assistant");
+    render(<MemoryRouter><Assistant /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText("Question"), { target: { value: "Ohio 1952?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Ask" }));
+    expect(await screen.findByText("Two records.")).toBeTruthy();
+    expect(screen.getByText(/US-BB-NAID-1/)).toBeTruthy();
+  });
+
+  it("shows the server's reason when Ollama is down", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ detail: "The local model is unavailable. Is Ollama running?" }), { status: 503 })));
+    const { default: Assistant } = await import("./Assistant");
+    render(<MemoryRouter><Assistant /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText("Question"), { target: { value: "hi" } });
+    fireEvent.click(screen.getByRole("button", { name: "Ask" }));
+    expect(await screen.findByText(/Is Ollama running/)).toBeTruthy();
   });
 });

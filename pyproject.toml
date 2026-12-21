@@ -3,7 +3,7 @@ name = "watchtower"
 version = "0.1.0"
 description = "Open-source analytics platform for investigating reported unidentified aerial phenomena. Reports are not evidence of any particular cause."
 requires-python = ">=3.11"
-dependencies = ["fastapi", "sqlalchemy>=2", "pydantic>=2", "uvicorn"]
+dependencies = ["fastapi", "sqlalchemy>=2", "pydantic>=2", "uvicorn", "httpx"]
 
 [project.optional-dependencies]
 dev = ["pytest", "httpx"]

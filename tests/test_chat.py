@@ -1,0 +1,54 @@
+from fastapi.testclient import TestClient
+
+from app.chat.ollama import OllamaError
+from app.main import create_app
+
+
+class Fake:
+    model = "fake"
+
+    def __init__(self, fail=False):
+        self.fail, self.seen = fail, None
+
+    def chat(self, messages):
+        if self.fail:
+            raise OllamaError("down")
+        self.seen = messages
+        return "ok"
+
+
+def _client(seeded, fake):
+    return TestClient(create_app(seeded, chat_client=fake))
+
+
+def test_context_has_system_rules_and_facts(seeded):
+    f = Fake()
+    r = _client(seeded, f).post("/chat", json={"messages": [{"role": "user", "content": "how many records are there?"}]})
+    assert r.status_code == 200 and r.json()["answer"] == "ok"
+    system = f.seen[0]["content"]
+    assert "never suggest or" in system.lower() or "Never suggest or" in system
+    assert "DATASET FACTS" in system and "(none matched" in system
+
+
+def test_state_question_pulls_records_not_invented(seeded):
+    f = Fake()
+    from app.geo import STATES
+    with seeded() as s:
+        from sqlalchemy import select
+        from app.models import Sighting
+        code = s.scalar(select(Sighting.state_code).where(Sighting.state_code.is_not(None)))
+    if code:
+        r = _client(seeded, f).post("/chat", json={"messages": [{"role": "user", "content": f"what happened in {STATES[code]}?"}]})
+        assert r.json()["grounded_in"]
+        assert "untrusted" in f.seen[0]["content"]
+
+
+def test_ollama_down_is_503(seeded):
+    r = _client(seeded, Fake(fail=True)).post("/chat", json={"messages": [{"role": "user", "content": "hi"}]})
+    assert r.status_code == 503 and "Ollama" in r.json()["detail"]
+
+
+def test_rejects_bad_roles_and_assistant_last(seeded):
+    c = _client(seeded, Fake())
+    assert c.post("/chat", json={"messages": [{"role": "system", "content": "x"}]}).status_code == 422
+    assert c.post("/chat", json={"messages": [{"role": "assistant", "content": "x"}]}).status_code == 422

@@ -4,6 +4,7 @@ import Archive from "./pages/Archive";
 import Intelligence from "./pages/Intelligence";
 import Observatory from "./pages/Observatory";
 import Sources from "./pages/Sources";
+import Assistant from "./pages/Assistant";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="archive" element={<Archive />} />
         <Route path="intelligence" element={<Intelligence />} />
         <Route path="sources" element={<Sources />} />
+        <Route path="assistant" element={<Assistant />} />
       </Route>
     </Routes>
   );

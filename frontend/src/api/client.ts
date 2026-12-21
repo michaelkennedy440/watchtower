@@ -41,3 +41,22 @@ export const api = {
   readiness: (f: Filters = {}) => get<S["Readiness"]>("/analysis/readiness", { ...f }),
   runs: () => get<S["IngestRunOut"][]>("/ingest/runs"),
 };
+
+export interface ChatTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+/** Ask the local assistant. Errors carry the server's explanation (e.g. Ollama not running). */
+export async function chat(messages: ChatTurn[]): Promise<S["ChatReply"]> {
+  const res = await fetch(new URL("/chat", BASE), {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ messages }),
+  });
+  if (!res.ok) {
+    const detail = await res.json().then((j) => (typeof j.detail === "string" ? j.detail : null)).catch(() => null);
+    throw new ApiError(res.status, detail ?? `${res.status} ${res.statusText}`);
+  }
+  return (await res.json()) as S["ChatReply"];
+}

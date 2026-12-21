@@ -10,6 +10,7 @@ const NAV = [
   { to: "/archive", label: "Archive", glyph: "☰" },
   { to: "/intelligence", label: "Intelligence", glyph: "∿" },
   { to: "/sources", label: "Sources", glyph: "◈" },
+  { to: "/assistant", label: "Assistant", glyph: "✦" },
 ];
 
 export default function Layout() {

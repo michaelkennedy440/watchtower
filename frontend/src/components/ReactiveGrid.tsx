@@ -3,8 +3,8 @@ import { fade, glow, hueAt } from "../lib/grid";
 
 const CELL = 22; // px between grid squares
 const RADIUS = 70; // px of pointer influence on the grid
-const DECAY = 700; // ms for a lit square to fade out
-const TRAIL_MS = 1700; // life of a trail point
+const DECAY = 400; // ms for a lit square to fade out
+const TRAIL_MS = 800; // life of a trail point
 const MAX_W = 1.4; // px width of the stream at the pointer
 
 interface Pt { x: number; y: number; t: number }

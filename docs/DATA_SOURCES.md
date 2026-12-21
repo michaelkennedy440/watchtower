@@ -10,8 +10,8 @@ items below are **not verified** and must be checked by a human in a browser.
 | Source | Status | Format | Notes |
 |---|---|---|---|
 | UAPDrop open dataset | **VERIFIED for the Project Blue Book subset only** | CSV / JSON | See section below. |
-| NUFORC | NEEDS PERMISSION | Web Data Bank, no bulk download found | Terms (search snippet, page not read) bar "scraping, extracting, or otherwise harvesting" for any purpose. Submitters retain ownership. Contact NUFORC for written permission. |
-| NUFORC mirrors (Kaggle, planetsig/ufo-reports, HF kcimc/NUFORC) | UNCLEAR, treat as NEEDS PERMISSION | CSV | planetsig repo has no license. A mirror license cannot grant rights the mirror author does not hold. Not valid as permission. |
+| NUFORC | PROHIBITED WITHOUT WRITTEN LICENSE | Web Data Bank, no bulk download | Terms of Service (read 2026-12-21, last updated 2026-08-19, pasted by the project owner). Scraping or harvesting the Materials, including the whole database and any record or field, is barred without express written consent. Redistributing any collection or derivative (CSV, JSON, SQL dumps, embeddings) is barred. Personal, non-commercial viewing only. A narrow standing permission exists for identified search and AI crawlers (documented user agent, robots.txt honored, public pages only, no bulk export, no redistribution); we do not rely on it. Licensing requests, including bulk and research access, go to support@nuforc.org and are effective only if granted in a signed writing. |
+| NUFORC mirrors (Kaggle, planetsig/ufo-reports, HF kcimc/NUFORC) | PROHIBITED | CSV | NUFORC's Terms bar obtaining or republishing any third-party copy of the Materials, and say a mirror's unenforced status does not authorize downstream use. Do not ingest. |
 | Project Blue Book (NARA) | UNVERIFIED, likely permitted | PDF/TIF scans + catalog JSON metadata | US government records are normally public domain, but NARA notes some items carry copyright restrictions and gives no explicit license statement. No structured sightings table: would need OCR/transcription. Verify NARA rights statement manually. |
 | GEIPAN (France/CNES) | PROHIBITED as written | Two CSVs (cases, testimonies) | Legal notice excludes reproduction, extraction and derivative works outside narrow private/educational use. Possible Etalab 2.0 licensing is unconfirmed. Ask CNES/GEIPAN. |
 | MUFON | NOT VERIFIED | n/a | Terms page not retrievable. |
@@ -21,7 +21,7 @@ items below are **not verified** and must be checked by a human in a browser.
 No CC0 / CC-BY / OGL structured sightings dataset was found.
 
 ## Manual follow-ups (human)
-1. Read nuforc.org/terms/ and /databank/ in a browser; email NUFORC to request written permission.
+1. Send the NUFORC licensing request below to support@nuforc.org and wait for a signed written license. Do not scrape; their site blocks automated access and the Terms prohibit it.
 2. Ask CNES/GEIPAN whether the CSVs are under Licence Ouverte (Etalab 2.0).
 3. Read NARA's rights statement for the UAP bulk download.
 4. Check nationalarchives.gov.uk re-use terms for DEFE 24; check MUFON terms.
@@ -73,43 +73,45 @@ only against temporary databases. The API hides synthetic sources unless `includ
   (50 states + DC x 12 census years). Used only for per-capita rates; populations between census years are linear interpolations.
 - Not verified: Census's explicit reuse statement. Raw download is in git-ignored `data/raw/census/`.
 
-## NUFORC permission request (draft, not sent)
+## NUFORC licensing request (draft, not sent)
 
-Status: no NUFORC data has been ingested. On 2026-12-21 an automated fetch of nuforc.org/terms/ and /contact/ returned HTTP 403, so the
-current terms and the contact address are still unread. Before sending: read nuforc.org/terms/ in a browser, find the data/research
-contact on the site, and fill the bracketed fields. If the terms offer a formal data-request process, use that instead of this email.
+Send to: support@nuforc.org (the Terms' address for "bulk data access and research licensing"). Permission counts only if NUFORC replies
+with a writing signed by an authorized representative. Do not ingest, crawl or download NUFORC data, or any mirror of it, before that.
+Fill the bracketed fields first.
 
-**Subject:** Request for permission to use NUFORC report data in a non-commercial open-source research project
+Design consequence of the Terms: even with a license, plan to keep NUFORC records on the local database only. Public hosting of records,
+or publishing a dataset or embeddings, would need explicit permission, and the email asks for it.
+
+**Subject:** Research license request: non-commercial open-source analysis of NUFORC reports
 
 Hello,
 
-I'm [your name], the developer of WATCHTOWER, a free, open-source tool that collects publicly released reports of unidentified aerial
-phenomena and compares them against conventional explanations (weather, aircraft, satellites). The code is at
-https://github.com/michaelkennedy440/watchtower. It does not assume any report has an unusual cause, and it makes no claim that an
-unexplained report is evidence of one.
+I'm [your name], the developer of WATCHTOWER, a free, open-source tool that organizes publicly released reports of unidentified aerial
+phenomena and checks them against conventional explanations (weather, aircraft, satellites). Code: https://github.com/michaelkennedy440/watchtower.
+It assumes no report has an unusual cause, and it makes no claim that an unexplained report is evidence of one.
 
-I'd like your written permission to use NUFORC report data in it. I have not collected or stored any NUFORC data, and I won't until
-you reply.
+Your Terms of Service say requests for bulk data access and research licensing go to this address, so I'm requesting a written research
+license. I have not scraped, downloaded or stored any NUFORC data, and I won't without your signed permission.
 
 What I'd like to do:
-- Load NUFORC reports (date, time, location, shape, duration, summary) into a local database and show them in a search and analysis interface.
-- Keep each report attributed to NUFORC, with a link back to the original entry on your site.
-- Check each report's time and place against public weather, aircraft and satellite records to see which have a conventional explanation.
+- Load NUFORC report fields (date, time, location, shape, duration, summary) into a private local database for search and analysis.
+- Show each report with credit to NUFORC and a link to its entry on your site.
+- Check each report's time and place against public weather, aircraft and satellite records.
 
 What I'd commit to:
-- Non-commercial use only. No ads, no paid tiers, no sale of the data.
-- Attribution to NUFORC wherever a report appears, in the wording you prefer.
-- No names, email addresses or other contact details, even if present in the data.
-- Removing any report or all NUFORC data promptly if you ask.
-- Not redistributing your raw data files. If you want derived statistics shared, I'll ask first.
+- Non-commercial use only: no ads, paid tiers or sale of data.
+- Credit to NUFORC wherever a report appears, in the wording you prefer.
+- No witness names, emails or other contact details, even if present in the data.
+- No redistribution of the data in any form: no datasets, dumps or embeddings, and no uploading to repositories. The repository contains code only.
+- Removing any or all NUFORC data promptly if you ask.
 
 Could you tell me:
-1. Whether you grant permission for this use, and under what conditions?
-2. Whether there is a bulk export or preferred way to get the data, rather than copying pages one by one?
-3. How you'd like NUFORC credited?
-4. Whether I may publish aggregate results (for example, reports per year or per state)?
+1. Whether you will grant a research license, and on what conditions?
+2. How I should obtain the data. I would rather receive an export from you than harvest your site.
+3. How you want NUFORC credited.
+4. Whether I may publish aggregate results (for example, counts per year or per state), and whether I may ever show individual records on a publicly hosted version, or must keep them local.
 
-Thank you for maintaining this archive. I'm happy to answer questions or share the project.
+Thank you for keeping this archive open. I'm glad to answer questions or show you the project.
 
 [Your name]
 [Your email]

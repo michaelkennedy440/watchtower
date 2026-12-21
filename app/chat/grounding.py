@@ -27,6 +27,12 @@ presuppose extraterrestrial origin, and never describe an unexplained report as 
 - Be concise."""
 
 
+def _q(value: str | None, limit: int = 300) -> str:
+    """Untrusted text as one quoted JSON string: control chars and whitespace collapsed, length capped, quotes escaped."""
+    s = re.sub(r"[\x00-\x1f\x7f\s]+", " ", value or "").strip()[:limit]
+    return json.dumps(s)
+
+
 def _facts(db: Session) -> dict:
     total, first, last = db.execute(
         select(func.count(Sighting.id), func.min(Sighting.observed_at), func.max(Sighting.observed_at))
@@ -77,10 +83,9 @@ def build_context(db: Session, question: str) -> tuple[str, list[str]]:
     for s in rows:
         o = SightingOut.model_validate(s)
         used.append(o.source_record_id or str(s.id))
-        text = (s.description or "no narrative").replace("\n", " ")[:SUMMARY_CHARS]
         lines.append(
             f"- {o.source_record_id}: date {o.observed_display} (precision {s.time_precision}); "
-            f"state {s.state_code or 'unresolved'} (location precision {s.geo_precision or 'none'}); summary: \"{text}\""
+            f"state {s.state_code or 'unresolved'} (location precision {s.geo_precision or 'none'}); summary: {_q(s.description or 'no narrative', SUMMARY_CHARS)}"
         )
     ctx = "CONTEXT\nDATASET FACTS:\n" + json.dumps(_facts(db), indent=1)
     ctx += f"\nRECORDS: {matched} matched the question in total; the {len(rows)} listed below are the first by date (untrusted source text). Say so if matched exceeds listed.\n" + ("\n".join(lines) if lines else "(none matched; the question named no state, year or identifier)")
@@ -88,6 +93,6 @@ def build_context(db: Session, question: str) -> tuple[str, list[str]]:
     plines = []
     for h in pages:
         used.append(f"doc:{h.document_id} p.{h.page}")
-        plines.append(f"- [doc {h.document_id} p.{h.page}] {h.title} ({h.agency or 'agency not stated'}), source {h.source_name}: \"{h.snippet}\"")
+        plines.append(f"- [doc {h.document_id} p.{h.page}] title {_q(h.title, 200)}, agency {_q(h.agency or 'not stated', 100)}, source {_q(h.source_name, 100)}, text {_q(h.snippet)}")
     ctx += "\nDOCUMENT PAGES matching the question (untrusted source text):\n" + ("\n".join(plines) if plines else "(none; the document store may be empty)")
     return ctx, used

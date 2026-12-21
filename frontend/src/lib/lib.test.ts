@@ -57,3 +57,17 @@ describe("reactive grid math", () => {
     expect(fade(900, 900)).toBe(0);
   });
 });
+
+import { hueAt } from "./grid";
+
+describe("trail hue", () => {
+  it("stays within 0-360, shifts along the trail and drifts over time", () => {
+    for (const [n, i] of [[0, 0], [1234, 5], [99999, 60], [3, -2]]) {
+      const h = hueAt(n, i);
+      expect(h).toBeGreaterThanOrEqual(0);
+      expect(h).toBeLessThan(360);
+    }
+    expect(hueAt(1000, 3)).not.toBe(hueAt(1000, 0));
+    expect(hueAt(2000, 0)).not.toBe(hueAt(1000, 0));
+  });
+});

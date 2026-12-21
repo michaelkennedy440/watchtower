@@ -84,8 +84,8 @@ def build_context(db: Session, question: str) -> tuple[str, list[str]]:
         o = SightingOut.model_validate(s)
         used.append(o.source_record_id or str(s.id))
         lines.append(
-            f"- {o.source_record_id}: date {o.observed_display} (precision {s.time_precision}); "
-            f"state {s.state_code or 'unresolved'} (location precision {s.geo_precision or 'none'}); summary: {_q(s.description or 'no narrative', SUMMARY_CHARS)}"
+            f"- id {_q(o.source_record_id, 100)}: date {_q(o.observed_display, 40)} (precision {_q(s.time_precision, 20)}); "
+            f"state {_q(s.state_code or 'unresolved', 20)} (location precision {_q(s.geo_precision or 'none', 20)}); summary: {_q(s.description or 'no narrative', SUMMARY_CHARS)}"
         )
     ctx = "CONTEXT\nDATASET FACTS:\n" + json.dumps(_facts(db), indent=1)
     ctx += f"\nRECORDS: {matched} matched the question in total; the {len(rows)} listed below are the first by date (untrusted source text). Say so if matched exceeds listed.\n" + ("\n".join(lines) if lines else "(none matched; the question named no state, year or identifier)")

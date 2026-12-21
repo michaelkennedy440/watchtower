@@ -10,6 +10,9 @@ from sqlalchemy.orm import Session
 from app.models import Document, DocumentPage, Source
 
 
+_EXTERNAL_ID = re.compile(r"^[A-Za-z0-9._-]{1,200}$")
+
+
 class DocumentRefused(RuntimeError):
     pass
 
@@ -27,6 +30,8 @@ def add_document(
             raise DocumentRefused("synthetic documents may only be added in tests (allow_synthetic=True)")
     elif source.license_status != "verified":
         raise DocumentRefused(f"source {source.name!r} license_status={source.license_status!r}; see docs/DATA_SOURCES.md")
+    if not _EXTERNAL_ID.match(external_id):
+        raise DocumentRefused(f"external_id {external_id[:40]!r} must match [A-Za-z0-9._-]{{1,200}}")
     if session.query(Document).filter_by(source_id=source.id, external_id=external_id).first():
         return None
     body = "\n".join(pages)

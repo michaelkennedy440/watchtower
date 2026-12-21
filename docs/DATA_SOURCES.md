@@ -133,3 +133,9 @@ Status: NOT VERIFIED. Nothing from these releases has been ingested.
 - The documents store (tables `document`, `document_page`, search at `/documents/search`) is built and tested on synthetic data only.
   Flip a source to `license_status = verified` only after the terms above are read and recorded.
 
+Update 2026-12-21 (landing page text pasted by the project owner): the PURSUE page lists 602 files across Releases 01-09 (Release 09 dated
+2026-12-11), searchable by agency, release, incident date, incident location and file type (PDF, audio, video). Many rows carry a day-level
+incident date and a place (for example, Blue Book case files from July 1952). The page says DOW "welcomes the application of private-sector
+analysis", which is encouraging but is not a reuse license. It states no terms for copying or redistribution. Its footer links "Web Policy",
+"Imagery Use" and "Links Disclaimer"; those pages are still unread. Status stays NOT VERIFIED.
+

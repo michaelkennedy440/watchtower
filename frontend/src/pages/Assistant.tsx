@@ -19,7 +19,9 @@ export default function Assistant() {
   const [busy, setBusy] = useState(false);
   const [model, setModel] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => end.current?.scrollIntoView?.({ block: "end" }), [turns, busy]);
+  useEffect(() => {
+    end.current?.scrollIntoView?.({ block: "end" });
+  }, [turns, busy]);
 
   async function ask(q: string) {
     const question = q.trim();

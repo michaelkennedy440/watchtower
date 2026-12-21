@@ -61,7 +61,7 @@ export default function Observatory() {
           </div>
         </div>
 
-        <div className={`${card} xl:absolute xl:left-gutter-lg xl:top-gutter-lg xl:w-80 flex flex-col gap-gutter-md`}>
+        <div data-no-trail className={`${card} xl:absolute xl:left-gutter-lg xl:top-gutter-lg xl:w-80 flex flex-col gap-gutter-md`}>
           <div className="flex flex-col gap-gutter-sm">
             <Label>{meta.data?.sources[0]?.origins ? Object.keys(meta.data.sources[0].origins).join(" · ").replace(/_/g, " ").toUpperCase() : "ARCHIVE"}</Label>
             <h1 className="font-headline text-headline-lg text-balance">A Living Index of Aerial Observations</h1>
@@ -84,7 +84,7 @@ export default function Observatory() {
           </div>
         </div>
 
-        <aside className={`${card} xl:absolute xl:right-gutter-lg xl:top-gutter-lg xl:w-64 flex flex-col gap-gutter-md`} aria-label="Selected state">
+        <aside data-no-trail className={`${card} xl:absolute xl:right-gutter-lg xl:top-gutter-lg xl:w-64 flex flex-col gap-gutter-md`} aria-label="Selected state">
           <div className="flex flex-col gap-gutter-xs">
             <Label>SELECTED STATE</Label>
             <h2 className="font-headline text-headline-lg">{sel ? sel.name : "None selected"}</h2>
@@ -113,7 +113,7 @@ export default function Observatory() {
         </aside>
       </section>
 
-      <section className="border-t border-outline-variant bg-surface-container-lowest/90 backdrop-blur-sm px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <section data-no-trail className="border-t border-outline-variant bg-surface-container-lowest/90 backdrop-blur-sm px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
         <div className="flex flex-wrap items-center justify-between gap-gutter-md">
           <div className="flex items-baseline gap-gutter-md">
             <Label>TIMELINE · RECORDS PER INDEXED YEAR</Label>

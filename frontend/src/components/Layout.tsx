@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { api } from "../api/client";
 import { useAsync } from "../api/useAsync";
 import { fmtInt, yearRange } from "../lib/format";
@@ -14,6 +14,7 @@ const NAV = [
 
 export default function Layout() {
   const meta = useAsync(api.meta, "meta");
+  const onObservatory = useLocation().pathname === "/";
   const [trail, setTrail] = useState(() => localStorage.getItem("wt-trail") !== "off");
   useEffect(() => localStorage.setItem("wt-trail", trail ? "on" : "off"), [trail]);
   const m = meta.data;
@@ -45,6 +46,7 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
+        {onObservatory ? (
         <button
           type="button"
           role="switch"
@@ -56,6 +58,7 @@ export default function Layout() {
           <span aria-hidden="true" className="w-4 text-center">{trail ? "✦" : "·"}</span>
           <span className="hidden md:inline">Cursor trail: {trail ? "on" : "off"}</span>
         </button>
+        ) : <div className="mt-auto" />}
         <div className="hidden md:flex flex-col gap-gutter-xs p-gutter-md border-t border-outline-variant">
           <span className="font-label text-label-sm text-outline">ARCHIVE {range}</span>
           <span className="font-label text-label-sm text-on-surface-variant tabular-nums">{m ? `${fmtInt(m.coverage.records)} records` : "…"}</span>
@@ -64,7 +67,7 @@ export default function Layout() {
 
       <div className="flex-1 min-w-0 flex flex-col">
         <div className="relative flex-1 min-h-0">
-          <ReactiveGrid enabled={trail} />
+          {onObservatory && <ReactiveGrid enabled={trail} />}
           <div className="absolute inset-0 overflow-y-auto z-10">
             <Outlet />
           </div>

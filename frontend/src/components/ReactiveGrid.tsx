@@ -39,6 +39,8 @@ export default function ReactiveGrid({ enabled = true }: { enabled?: boolean }) 
 
     const onMove = (e: PointerEvent) => {
       if (!active) return;
+      // Pause over floating panels, the timeline and other UI marked data-no-trail.
+      if ((e.target as Element | null)?.closest?.("[data-no-trail]")) return;
       const r = canvas.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
       if (x < 0 || y < 0 || x > w || y > h) return;

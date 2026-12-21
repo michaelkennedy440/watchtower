@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { fmtPct, geoLabel, humanFlag, parseExclusions, splitFlags, timeLabel, yearBounds, yearRange } from "./format";
+import { project } from "./projection";
+
+describe("format", () => {
+  it("labels precision honestly", () => {
+    expect(timeLabel("month")).toBe("Month-level");
+    expect(geoLabel("region")).toBe("State-level approx.");
+    expect(geoLabel(null)).toBe("No coordinates");
+  });
+  it("humanizes flags and splits empty strings", () => {
+    expect(humanFlag("description_boilerplate")).toMatch(/no narrative/);
+    expect(humanFlag("some_new_flag")).toBe("some new flag");
+    expect(splitFlags("")).toEqual([]);
+    expect(splitFlags("a,b")).toEqual(["a", "b"]);
+  });
+  it("parses exclusion notes and survives bad input", () => {
+    const note = JSON.stringify({ counts: { hatch: 5 }, reasons: { hatch: "no rights basis" } });
+    expect(parseExclusions(note)).toEqual([{ key: "hatch", count: 5, reason: "no rights basis" }]);
+    expect(parseExclusions("not json")).toEqual([]);
+    expect(parseExclusions(null)).toEqual([]);
+  });
+  it("formats ranges and bounds", () => {
+    expect(yearRange("1922-10-01T00:00:00", "1969-12-01T00:00:00")).toBe("1922–1969");
+    expect(yearBounds("1950", "1959")).toEqual({ start: "1950-01-01", end: "1959-12-31" });
+    expect(yearBounds()).toEqual({ start: undefined, end: undefined });
+    expect(fmtPct(0.1354)).toBe("13.5%");
+  });
+});
+
+describe("projection", () => {
+  it("puts the centre point at the origin and hides the far side", () => {
+    const c = project(28, -98, 28, -98);
+    expect(c.x).toBeCloseTo(0);
+    expect(c.y).toBeCloseTo(0);
+    expect(c.visible).toBe(true);
+    expect(project(-28, 82, 28, -98).visible).toBe(false); // antipode
+  });
+  it("places eastern points to the right", () => {
+    expect(project(28, -80, 28, -98).x).toBeGreaterThan(0);
+    expect(project(28, -120, 28, -98).x).toBeLessThan(0);
+  });
+});

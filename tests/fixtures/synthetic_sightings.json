@@ -1,0 +1,18 @@
+{
+  "_SYNTHETIC": "FABRICATED TEST DATA. Not real sightings. Never ingest into a real database.",
+  "synth_a": [
+    {"id": "A1", "when": "2001-05-03 21:30", "city": "springfield", "state": "il", "country": "usa", "lat": "39.80", "lon": "-89.64", "shape": "Disc", "dur": "5 minutes", "text": "SYNTHETIC  steady   light"},
+    {"id": "A2", "when": "06/15/1999 22:10", "city": "Shelbyville", "state": "IL", "country": "US", "lat": 39.40, "lon": -88.79, "shape": "triangle", "dur": "~2 hrs", "text": "SYNTHETIC triangle"},
+    {"id": "A3", "when": "10/10/06 20:00", "city": "Ogdenville", "state": "ND", "country": "United States", "shape": "Orb", "dur": "10-15 minutes", "text": "SYNTHETIC two-digit year"},
+    {"id": "A4", "when": "2010-01-02T03:04:05Z", "city": "Capital City", "state": "OH", "country": "US", "lat": "999", "lon": "10", "shape": "weird blob", "dur": "1 hour 30 min", "text": "SYNTHETIC bad coords, unmapped shape"},
+    {"id": "A5", "when": "2015-07-04", "city": "North Haverbrook", "state": "NY", "country": "US", "shape": "", "dur": "a while", "text": "SYNTHETIC day precision"},
+    {"id": "A6", "when": "not a date", "city": "Nowhere", "text": "SYNTHETIC bad date"},
+    {"id": "A7", "when": "", "city": "Nowhere", "text": "SYNTHETIC missing date"},
+    {"id": "A8", "when": "2999-01-01 00:00", "city": "Future", "text": "SYNTHETIC future date"},
+    {"id": "A1", "when": "2001-05-03 21:30", "city": "springfield", "state": "il", "country": "usa", "lat": "39.80", "lon": "-89.64", "shape": "Disc", "dur": "5 minutes", "text": "SYNTHETIC  steady   light"}
+  ],
+  "synth_b": [
+    {"id": "B1", "when": "2001-05-03 21:45", "city": "Springfield", "state": "IL", "country": "US", "lat": 39.81, "lon": -89.63, "shape": "disk", "dur": "300", "text": "SYNTHETIC same event as A1, other source"},
+    {"id": "B2", "when": "2012-12-12 12:12", "city": "Brockway", "state": "CA", "country": "ca", "lat": 49.2, "lon": -123.1, "shape": "cigar", "dur": "30 sec", "text": "SYNTHETIC unique to B"}
+  ]
+}

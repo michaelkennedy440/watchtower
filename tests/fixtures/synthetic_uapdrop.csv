@@ -1,0 +1,9 @@
+source_key,external_id,title,summary,location_name,country_code,latitude,longitude,observed_at,coordinate_precision,source_url
+us_nara_bluebook,SYNTH-BB-1,"Springfield, Illinois, May 1960","Project Blue Book file-unit record from National Archives catalog. Parsed location from title with approximate state-level coordinates for mapping. SYNTHETIC",Springfield Illinois,US,39.8,-89.6,1960-05-01T00:00:00Z,,https://example.invalid/synth/1
+us_nara_bluebook,SYNTH-BB-2,"Witnesses near Nowhere SYNTHETIC",SYNTHETIC custom narrative about a light,Nowhere,US,40.1,-100.2,1962-03-17T00:00:00Z,,https://example.invalid/synth/2
+us_nara_bluebook,SYNTH-BB-3,"Badtown, Ohio, June 1961","Project Blue Book file-unit record SYNTHETIC",Badtown,US,95.0,10.0,1961-06-01T00:00:00Z,,https://example.invalid/synth/3
+us_nara_bluebook,SYNTH-BB-4,"Nodate, Ohio","SYNTHETIC",Nodate,US,40,-80,,,https://example.invalid/synth/4
+fr_cnes_geipan,SYNTH-FR-1,"SYNTHETIC FR",SYNTHETIC,Paris,FR,48.8,2.3,2008-12-14T00:00:00Z,CITY,https://example.invalid/synth/fr
+hatch,SYNTH-H-1,"SYNTHETIC HATCH",SYNTHETIC,Somewhere,USA,41,-71,1973-03-05T00:00:00Z,,periodical
+mystery_feed,SYNTH-M-1,"SYNTHETIC unknown source",SYNTHETIC,X,US,1,1,2000-01-01T00:00:00Z,,
+us_nara_bluebook,SYNTH-BB-5,"Columbus, Ohio, July 1949 - Incident Number: 405","Project Blue Book file-unit record SYNTHETIC","Columbus, Ohio",US,39.9,-83.0,1949-07-01T00:00:00Z,,https://example.invalid/synth/5

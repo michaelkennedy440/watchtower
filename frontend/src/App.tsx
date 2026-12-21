@@ -1,0 +1,19 @@
+import { Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import Archive from "./pages/Archive";
+import Intelligence from "./pages/Intelligence";
+import Observatory from "./pages/Observatory";
+import Sources from "./pages/Sources";
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Observatory />} />
+        <Route path="archive" element={<Archive />} />
+        <Route path="intelligence" element={<Intelligence />} />
+        <Route path="sources" element={<Sources />} />
+      </Route>
+    </Routes>
+  );
+}

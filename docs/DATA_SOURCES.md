@@ -72,3 +72,44 @@ only against temporary databases. The API hides synthetic sources unless `includ
   by state, 1910-2020). US Census Bureau data are US government works. Stored as `app/reference/us_state_population.csv`
   (50 states + DC x 12 census years). Used only for per-capita rates; populations between census years are linear interpolations.
 - Not verified: Census's explicit reuse statement. Raw download is in git-ignored `data/raw/census/`.
+
+## NUFORC permission request (draft, not sent)
+
+Status: no NUFORC data has been ingested. On 2026-12-21 an automated fetch of nuforc.org/terms/ and /contact/ returned HTTP 403, so the
+current terms and the contact address are still unread. Before sending: read nuforc.org/terms/ in a browser, find the data/research
+contact on the site, and fill the bracketed fields. If the terms offer a formal data-request process, use that instead of this email.
+
+**Subject:** Request for permission to use NUFORC report data in a non-commercial open-source research project
+
+Hello,
+
+I'm [your name], the developer of WATCHTOWER, a free, open-source tool that collects publicly released reports of unidentified aerial
+phenomena and compares them against conventional explanations (weather, aircraft, satellites). The code is at
+https://github.com/michaelkennedy440/watchtower. It does not assume any report has an unusual cause, and it makes no claim that an
+unexplained report is evidence of one.
+
+I'd like your written permission to use NUFORC report data in it. I have not collected or stored any NUFORC data, and I won't until
+you reply.
+
+What I'd like to do:
+- Load NUFORC reports (date, time, location, shape, duration, summary) into a local database and show them in a search and analysis interface.
+- Keep each report attributed to NUFORC, with a link back to the original entry on your site.
+- Check each report's time and place against public weather, aircraft and satellite records to see which have a conventional explanation.
+
+What I'd commit to:
+- Non-commercial use only. No ads, no paid tiers, no sale of the data.
+- Attribution to NUFORC wherever a report appears, in the wording you prefer.
+- No names, email addresses or other contact details, even if present in the data.
+- Removing any report or all NUFORC data promptly if you ask.
+- Not redistributing your raw data files. If you want derived statistics shared, I'll ask first.
+
+Could you tell me:
+1. Whether you grant permission for this use, and under what conditions?
+2. Whether there is a bulk export or preferred way to get the data, rather than copying pages one by one?
+3. How you'd like NUFORC credited?
+4. Whether I may publish aggregate results (for example, reports per year or per state)?
+
+Thank you for maintaining this archive. I'm happy to answer questions or share the project.
+
+[Your name]
+[Your email]

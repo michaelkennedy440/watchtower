@@ -41,3 +41,19 @@ describe("projection", () => {
     expect(project(28, -120, 28, -98).x).toBeLessThan(0);
   });
 });
+
+import { fade, glow } from "./grid";
+
+describe("reactive grid math", () => {
+  it("glows brightest at the pointer and not at all outside the radius", () => {
+    expect(glow(0, 100)).toBe(1);
+    expect(glow(100, 100)).toBe(0);
+    expect(glow(150, 100)).toBe(0);
+    expect(glow(30, 100)).toBeGreaterThan(glow(60, 100));
+  });
+  it("fades linearly to zero", () => {
+    expect(fade(0, 900)).toBe(1);
+    expect(fade(450, 900)).toBeCloseTo(0.5);
+    expect(fade(900, 900)).toBe(0);
+  });
+});

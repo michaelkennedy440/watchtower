@@ -62,7 +62,7 @@ export default function Archive() {
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-outline-variant">
-                {["Identifier", "Date", "State", "Location precision", "Origin"].map((h) => (
+                {["Identifier", "Date", "State", "Location precision"].map((h) => (
                   <th key={h} scope="col" className="py-gutter-sm pr-gutter-md font-label text-label-sm text-outline font-normal">{h.toUpperCase()}</th>
                 ))}
               </tr>
@@ -76,7 +76,6 @@ export default function Archive() {
                   <td className="pr-gutter-md font-label text-label-md tabular-nums">{r.observed_display}</td>
                   <td className="pr-gutter-md font-label text-label-md">{r.state_code ?? "—"}</td>
                   <td className="pr-gutter-md font-label text-label-md text-on-surface-variant">{geoLabel(r.geo_precision)}</td>
-                  <td className="font-label text-label-md text-outline">{r.origin ?? "—"}</td>
                 </tr>
               ))}
             </tbody>
@@ -112,17 +111,17 @@ function Detail({ rec, loading, error }: { rec: S["SightingDetail"] | null; load
             <Label>ARCHIVAL ABSTRACT</Label>
             <p className="font-body text-body-sm text-on-surface-variant">{rec.description ?? "No narrative in the source: this is a catalog entry for a case file."}</p>
           </div>
-          <div className="flex flex-col gap-gutter-xs">
-            <Label>DATA QUALITY NOTES</Label>
-            <ul className="font-label text-label-sm text-on-surface-variant list-disc pl-gutter-md">
+          <details>
+            <summary className="font-label text-label-sm text-outline cursor-pointer">DATA QUALITY NOTES ({splitFlags(rec.quality_flags).length})</summary>
+            <ul className="font-label text-label-sm text-on-surface-variant list-disc pl-gutter-md mt-gutter-sm">
               {splitFlags(rec.quality_flags).map((fl) => <li key={fl}>{humanFlag(fl)}</li>)}
             </ul>
-          </div>
+          </details>
           <div className="flex flex-col gap-gutter-xs">
             <Label>SOURCE CITATIONS</Label>
             {rec.source_url && <a href={rec.source_url} target="_blank" rel="noreferrer noopener" className="font-label text-label-md text-primary hover:text-tertiary">View original record ↗</a>}
             <span className="font-label text-label-sm text-outline">{rec.source.attribution}</span>
-            <span className="font-label text-label-sm text-outline">Status: {rec.verification_status?.replace(/_/g, " ")} (a genuine archive entry, not a verified sighting)</span>
+            <span className="font-label text-label-sm text-outline">An archive entry, not a verified sighting.</span>
           </div>
           <details>
             <summary className="font-label text-label-sm text-outline cursor-pointer">RAW RECORD AS RECEIVED</summary>

@@ -15,7 +15,7 @@ interface Props {
   onSelect: (code: string) => void;
 }
 
-const SIZE = 520;
+const SIZE = 720;
 const R = SIZE * 0.42;
 const LAT0 = 28;
 
@@ -142,7 +142,7 @@ export default function Globe({ nodes, selected, onSelect }: Props) {
   return (
     <canvas
       ref={ref}
-      style={{ width: "100%", maxWidth: 480, aspectRatio: "1 / 1", touchAction: "none" }}
+      style={{ width: "min(100%, 64vh)", maxWidth: 640, aspectRatio: "1 / 1", touchAction: "none" }}
       className="cursor-grab active:cursor-grabbing"
       aria-label="Globe of record counts by US state. Nodes mark the mean approximate coordinates of each state, not event locations."
       onPointerDown={(e) => {

@@ -2,12 +2,13 @@ import { NavLink, Outlet } from "react-router-dom";
 import { api } from "../api/client";
 import { useAsync } from "../api/useAsync";
 import { fmtInt, yearRange } from "../lib/format";
+import ReactiveGrid from "./ReactiveGrid";
 
 const NAV = [
-  { to: "/", label: "Observatory", end: true },
-  { to: "/archive", label: "Archive" },
-  { to: "/intelligence", label: "Intelligence" },
-  { to: "/sources", label: "Sources" },
+  { to: "/", label: "Observatory", glyph: "◉", end: true },
+  { to: "/archive", label: "Archive", glyph: "☰" },
+  { to: "/intelligence", label: "Intelligence", glyph: "∿" },
+  { to: "/sources", label: "Sources", glyph: "◈" },
 ];
 
 export default function Layout() {
@@ -15,47 +16,54 @@ export default function Layout() {
   const m = meta.data;
   const range = m ? yearRange(m.coverage.earliest, m.coverage.latest) : "";
   const approx = m ? !(m.coverage.by_geo_precision["point"] > 0) : false;
+  const monthLevel = m ? (m.coverage.by_time_precision["month"] ?? 0) > m.coverage.records / 2 : false;
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface">
-      <header className="border-b border-outline-variant bg-surface sticky top-0 z-30">
-        <div className="max-w-[1440px] mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
-          <div className="flex items-center gap-gutter-md">
-            <span className="w-2.5 h-2.5 rounded-full bg-primary inline-block" aria-hidden="true" />
-            <span className="font-headline text-headline-md">WATCHTOWER</span>
-            {range && <span className="font-label text-label-sm text-outline">OBSERVATORY · {range}</span>}
-          </div>
-          <nav aria-label="Primary" className="flex items-center gap-gutter-xl">
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                end={n.end}
-                className={({ isActive }) =>
-                  `py-gutter-xs border-b font-label text-label-md transition-colors duration-state-change ${
-                    isActive ? "border-primary text-primary" : "border-transparent text-on-surface-variant hover:text-primary"
-                  }`
-                }
-              >
-                {n.label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="font-label text-label-sm text-outline tabular-nums">
-            {m ? `${fmtInt(m.coverage.records)} ENTRIES${approx ? " · APPROX. GEO" : ""}` : "…"}
-          </div>
+    <div className="h-screen flex bg-surface text-on-surface overflow-hidden">
+      <aside className="w-14 md:w-56 shrink-0 border-r border-outline-variant bg-surface-container-lowest flex flex-col">
+        <div className="flex items-center gap-gutter-md px-gutter-md h-14 border-b border-outline-variant">
+          <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+          <span className="hidden md:inline font-headline text-headline-md">WATCHTOWER</span>
         </div>
-      </header>
-      <div className="flex-1 w-full"><Outlet /></div>
-      <footer className="border-t border-outline-variant">
-        <div className="max-w-[1440px] mx-auto px-gutter-xl py-gutter-md flex flex-col gap-gutter-xs">
-          {m?.sources.map((s) => (
-            <span key={s.id} className="font-label text-label-sm text-outline">DATA: {s.attribution ?? s.name}</span>
+        <nav aria-label="Primary" className="flex flex-col gap-gutter-xs p-gutter-sm">
+          {NAV.map((n) => (
+            <NavLink
+              key={n.to}
+              to={n.to}
+              end={n.end}
+              title={n.label}
+              className={({ isActive }) =>
+                `flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-md transition-colors duration-state-change ${
+                  isActive ? "bg-surface-container-highest text-primary" : "text-on-surface-variant hover:bg-surface-container hover:text-primary"
+                }`
+              }
+            >
+              <span aria-hidden="true" className="w-4 text-center">{n.glyph}</span>
+              <span className="hidden md:inline">{n.label}</span>
+            </NavLink>
           ))}
-          <span className="font-label text-label-sm text-outline">
-            Counts are of archive records, not evidence of any particular cause. Descriptive analysis only.
-          </span>
+        </nav>
+        <div className="mt-auto hidden md:flex flex-col gap-gutter-xs p-gutter-md border-t border-outline-variant">
+          <span className="font-label text-label-sm text-outline">ARCHIVE {range}</span>
+          <span className="font-label text-label-sm text-on-surface-variant tabular-nums">{m ? `${fmtInt(m.coverage.records)} records` : "…"}</span>
         </div>
-      </footer>
+      </aside>
+
+      <div className="flex-1 min-w-0 flex flex-col">
+        <div className="relative flex-1 min-h-0">
+          <ReactiveGrid />
+          <div className="absolute inset-0 overflow-y-auto z-10">
+            <Outlet />
+          </div>
+        </div>
+        <footer className="h-8 shrink-0 border-t border-outline-variant bg-surface-container-lowest px-gutter-md flex items-center justify-between gap-gutter-md font-label text-label-sm text-outline overflow-hidden whitespace-nowrap">
+          <span className="truncate">
+            {m ? `${fmtInt(m.coverage.records)} records${approx ? " · state-level locations" : ""}${monthLevel ? " · month-level dates" : ""}` : "connecting…"}
+          </span>
+          <span className="truncate">
+            {m?.sources.map((s) => s.attribution ?? s.name).join(" · ")} · Records are not evidence of any particular cause
+          </span>
+        </footer>
+      </div>
     </div>
   );
 }

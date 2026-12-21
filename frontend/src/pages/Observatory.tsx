@@ -25,7 +25,6 @@ export default function Observatory() {
   const regions = useAsync(() => api.byRegion(f), "r" + fk);
   const years = useAsync(() => api.byYear({}), "years");
   const summary = useAsync(() => api.summary(f), "s" + fk);
-  const ready = useAsync(() => api.readiness(), "ready");
   const stateYears = useAsync(() => (selected ? api.byYear({ ...f, state: selected }) : Promise.resolve(null)), `sy${selected}${fk}`);
 
   const nodes: GlobeNode[] = useMemo(
@@ -35,7 +34,7 @@ export default function Observatory() {
         .map((r) => ({ code: r.code, name: r.name, count: r.count, lat: r.mean_latitude!, lon: r.mean_longitude! })),
     [regions.data],
   );
-  const top = (regions.data?.items ?? []).slice(0, 6);
+  const top = (regions.data?.items ?? []).slice(0, 4);
   const sel = regions.data?.items.find((r) => r.code === selected) ?? null;
   const peak = stateYears.data?.reduce((a, b) => (b.count > a.count ? b : a), { key: "", count: 0 });
   const maxYear = Math.max(1, ...(years.data ?? []).map((y) => y.count));
@@ -46,21 +45,34 @@ export default function Observatory() {
     ...(epoch.from ? { from: epoch.from, to: epoch.to! } : {}),
   })}`;
 
+  const card = "bg-surface-container-low/85 backdrop-blur-sm border border-outline-variant rounded-lg p-gutter-md";
   return (
-    <main className="max-w-[1440px] mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center min-h-[560px]">
-        <div className="lg:col-span-4 flex flex-col gap-gutter-lg">
+    <main className="min-h-full flex flex-col">
+      <section className="relative flex-1 min-h-[600px] flex flex-col gap-gutter-md p-gutter-lg lg:block">
+        <div className="lg:absolute lg:inset-0 flex flex-col items-center justify-center pointer-events-none">
+          <div className="pointer-events-auto flex flex-col items-center">
+            <Globe nodes={nodes} selected={selected} onSelect={setSelected} />
+            <Label className="mt-gutter-xs text-center">DRAG TO ORBIT · STATE-LEVEL APPROXIMATIONS</Label>
+            {regions.data && regions.data.items.length > 0 && nodes.length === 0 && (
+              <p role="alert" className="font-label text-label-sm text-on-surface border border-outline-variant p-gutter-sm mt-gutter-sm max-w-sm">
+                The API is out of date: it returned no state coordinates, so the globe has nothing to plot. Restart the backend (uvicorn app.main:app) from the latest code.
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className={`${card} lg:absolute lg:left-gutter-lg lg:top-gutter-lg lg:w-80 flex flex-col gap-gutter-md`}>
           <div className="flex flex-col gap-gutter-sm">
-            <Label>{meta.data?.sources[0]?.origins ? Object.keys(meta.data.sources[0].origins).join(" · ").toUpperCase() : "ARCHIVE"}</Label>
-            <h1 className="font-display text-display-lg text-balance">A Living Index of Aerial Observations</h1>
-            <p className="font-body text-body-md text-on-surface-variant text-pretty">
+            <Label>{meta.data?.sources[0]?.origins ? Object.keys(meta.data.sources[0].origins).join(" · ").replace(/_/g, " ").toUpperCase() : "ARCHIVE"}</Label>
+            <h1 className="font-headline text-headline-lg text-balance">A Living Index of Aerial Observations</h1>
+            <p className="font-body text-body-sm text-on-surface-variant text-pretty">
               {meta.data
-                ? `Explore ${fmtInt(meta.data.coverage.records)} archive records spanning ${yearRange(meta.data.coverage.earliest, meta.data.coverage.latest)}. Locations are state-level approximations; dates are ${hint || "of mixed precision"}.`
+                ? `${fmtInt(meta.data.coverage.records)} archive records, ${yearRange(meta.data.coverage.earliest, meta.data.coverage.latest)}. State-level locations${hint ? `, ${hint} dates` : ""}.`
                 : "Loading archive…"}
             </p>
           </div>
           <div className="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant">
-            <Label>SELECT STATE · MOST RECORDS FIRST</Label>
+            <Label>MOST RECORDS</Label>
             {regions.error ? <ErrorNote error={regions.error} /> : regions.loading && !regions.data ? <Loading what="states" /> : null}
             <div className="flex flex-wrap gap-gutter-xs">
               {top.map((r) => (
@@ -72,22 +84,12 @@ export default function Observatory() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 flex flex-col items-center">
-          <Globe nodes={nodes} selected={selected} onSelect={setSelected} />
-          {regions.data && regions.data.items.length > 0 && nodes.length === 0 && (
-            <p role="alert" className="font-label text-label-sm text-on-surface border border-outline-variant p-gutter-sm mt-gutter-sm">
-              The API is out of date: it returned no state coordinates, so the globe has nothing to plot. Restart the backend (uvicorn app.main:app) from the latest code.
-            </p>
-          )}
-          <Label className="mt-gutter-xs text-center">DRAG TO ORBIT · NODES = MEAN OF APPROXIMATE STATE-LEVEL COORDINATES, NOT EVENT LOCATIONS</Label>
-        </div>
-
-        <aside className="lg:col-span-3 flex flex-col gap-gutter-lg border-l border-outline-variant pl-gutter-lg">
+        <aside className={`${card} lg:absolute lg:right-gutter-lg lg:top-gutter-lg lg:w-64 flex flex-col gap-gutter-md`} aria-label="Selected state">
           <div className="flex flex-col gap-gutter-xs">
             <Label>SELECTED STATE</Label>
             <h2 className="font-headline text-headline-lg">{sel ? sel.name : "None selected"}</h2>
             <span className="font-label text-label-sm text-on-surface-variant">
-              {sel ? `${sel.mean_latitude?.toFixed(1)}°, ${sel.mean_longitude?.toFixed(1)}° · MEAN APPROX. COORDINATES` : "Click a node or choose a state"}
+              {sel ? "APPROX. STATE-LEVEL LOCATION" : "Click a node or choose a state"}
             </span>
           </div>
           <div className="grid grid-cols-2 gap-gutter-md py-gutter-md border-y border-outline-variant">
@@ -96,34 +98,22 @@ export default function Observatory() {
               <span className="font-headline text-headline-lg text-primary tabular-nums">{sel ? fmtInt(sel.count) : "—"}</span>
             </div>
             <div>
-              <Label className="block">SHARE OF SELECTION</Label>
+              <Label className="block">SHARE</Label>
               <span className="font-headline text-headline-lg text-on-surface-variant tabular-nums">{sel ? fmtPct(sel.share) : "—"}</span>
             </div>
           </div>
-          <div className="flex flex-col gap-gutter-xs">
-            <Label>TEMPORAL NOTE</Label>
-            <p className="font-body text-body-sm text-on-surface-variant text-pretty">
-              {sel && peak && peak.count
-                ? `Most records for ${sel.name} in this selection are indexed to ${peak.key} (${fmtInt(peak.count)} of ${fmtInt(sel.count)}). Dates are month-level, so this reflects when records were filed, not event timing.`
-                : "Select a state to see when its records cluster."}
-            </p>
-          </div>
-          <div className="flex flex-col gap-gutter-xs">
-            <Label>ANALYSIS LAYERS</Label>
-            <span className="font-label text-label-sm text-on-surface">01. Archive records (active)</span>
-            {ready.data?.explainers.map((e, i) => (
-              <span key={e.name} className="font-label text-label-sm text-outline">
-                {String(i + 2).padStart(2, "0")}. {e.name.replace(/_/g, " ")} ({e.provider_configured ? "connected" : "not connected"}; {fmtInt(e.eligible)} eligible records)
-              </span>
-            ))}
-          </div>
+          <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+            {sel && peak && peak.count
+              ? `Most indexed to ${peak.key} (${fmtInt(peak.count)}). Dates are month-level and show when records were filed.`
+              : "Select a state to see its records."}
+          </p>
           <Link to={archiveLink} className="inline-flex items-center gap-gutter-sm font-label text-label-md text-primary hover:text-tertiary transition-colors duration-state-change">
             Explore {sel ? sel.name : "selection"} in archive →
           </Link>
         </aside>
       </section>
 
-      <section className="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
+      <section className="border-t border-outline-variant bg-surface-container-lowest/90 backdrop-blur-sm px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
         <div className="flex flex-wrap items-center justify-between gap-gutter-md">
           <div className="flex items-baseline gap-gutter-md">
             <Label>TIMELINE · RECORDS PER INDEXED YEAR</Label>
@@ -137,7 +127,7 @@ export default function Observatory() {
             ))}
           </div>
         </div>
-        <div className="flex items-end gap-px h-24" role="img" aria-label="Bar chart of records per year">
+        <div className="flex items-end gap-px h-14" role="img" aria-label="Bar chart of records per year">
           {(years.data ?? []).map((y) => {
             const yr = Number(y.key);
             const inEpoch = !epoch.from || (yr >= Number(epoch.from) && yr <= Number(epoch.to));

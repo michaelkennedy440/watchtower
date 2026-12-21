@@ -98,7 +98,7 @@ function Lineage({ name, count, upstream, excluded }: { name: string; count: num
       <Node x={225} y={24} t={name} sub="CC BY 4.0 compilation" />
       <Node x={450} y={24} t="WATCHTOWER" sub={`${fmtInt(count)} records`} />
       {rows.map((x, i) => <Node key={x.key} x={225} y={100 + i * 56} t={x.key} sub={`excluded · ${fmtInt(x.count)} records`} dashed />)}
-      <text x={0} y={284} fill="#7D7F85" fontSize="10" fontFamily="Spline Sans Mono">DASHED = EXCLUDED OR NOT CONNECTED. PLANNED CONNECTORS (WEATHER, ORBITAL, AIRSPACE, TELEMETRY) HAVE NO DATA.</text>
+      <text x={0} y={284} fill="#7D7F85" fontSize="10" fontFamily="Spline Sans Mono">DASHED = EXCLUDED. PLANNED CONNECTORS HAVE NO DATA YET.</text>
     </svg>
   );
 }

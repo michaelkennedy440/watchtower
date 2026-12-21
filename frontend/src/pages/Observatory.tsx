@@ -48,8 +48,8 @@ export default function Observatory() {
   const card = "bg-surface-container-low/85 backdrop-blur-sm border border-outline-variant rounded-lg p-gutter-md";
   return (
     <main className="min-h-full flex flex-col">
-      <section className="relative flex-1 min-h-[600px] flex flex-col gap-gutter-md p-gutter-lg lg:block">
-        <div className="lg:absolute lg:inset-0 flex flex-col items-center justify-center pointer-events-none">
+      <section className="relative flex-1 min-h-[600px] flex flex-col gap-gutter-md p-gutter-lg xl:block">
+        <div className="xl:absolute xl:inset-0 flex flex-col items-center justify-center pointer-events-none">
           <div className="pointer-events-auto flex flex-col items-center">
             <Globe nodes={nodes} selected={selected} onSelect={setSelected} />
             <Label className="mt-gutter-xs text-center">DRAG TO ORBIT · STATE-LEVEL APPROXIMATIONS</Label>
@@ -61,7 +61,7 @@ export default function Observatory() {
           </div>
         </div>
 
-        <div className={`${card} lg:absolute lg:left-gutter-lg lg:top-gutter-lg lg:w-80 flex flex-col gap-gutter-md`}>
+        <div className={`${card} xl:absolute xl:left-gutter-lg xl:top-gutter-lg xl:w-80 flex flex-col gap-gutter-md`}>
           <div className="flex flex-col gap-gutter-sm">
             <Label>{meta.data?.sources[0]?.origins ? Object.keys(meta.data.sources[0].origins).join(" · ").replace(/_/g, " ").toUpperCase() : "ARCHIVE"}</Label>
             <h1 className="font-headline text-headline-lg text-balance">A Living Index of Aerial Observations</h1>
@@ -84,7 +84,7 @@ export default function Observatory() {
           </div>
         </div>
 
-        <aside className={`${card} lg:absolute lg:right-gutter-lg lg:top-gutter-lg lg:w-64 flex flex-col gap-gutter-md`} aria-label="Selected state">
+        <aside className={`${card} xl:absolute xl:right-gutter-lg xl:top-gutter-lg xl:w-64 flex flex-col gap-gutter-md`} aria-label="Selected state">
           <div className="flex flex-col gap-gutter-xs">
             <Label>SELECTED STATE</Label>
             <h2 className="font-headline text-headline-lg">{sel ? sel.name : "None selected"}</h2>

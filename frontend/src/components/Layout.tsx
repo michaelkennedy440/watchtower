@@ -59,8 +59,8 @@ export default function Layout() {
           <span className="truncate">
             {m ? `${fmtInt(m.coverage.records)} records${approx ? " · state-level locations" : ""}${monthLevel ? " · month-level dates" : ""}` : "connecting…"}
           </span>
-          <span className="truncate">
-            {m?.sources.map((s) => s.attribution ?? s.name).join(" · ")} · Records are not evidence of any particular cause
+          <span className="truncate" title={m?.sources.map((x) => x.attribution ?? x.name).join(" · ")}>
+            Data: {m?.sources.map((x) => `${x.name} (${x.license?.replace(/ \(.*\)/, "")})`).join(", ")} · not evidence of any particular cause
           </span>
         </footer>
       </div>

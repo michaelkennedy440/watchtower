@@ -67,7 +67,7 @@ export default function ReactiveGrid({ enabled = true }: { enabled?: boolean }) 
         const alpha = c.a * fade(now - c.t, DECAY);
         if (alpha <= 0.01) { lit.delete(key); continue; }
         const cx = key % cols, cy = Math.floor(key / cols);
-        ctx.fillStyle = `hsla(${c.h.toFixed(0)},85%,68%,${(alpha * 0.55).toFixed(3)})`;
+        ctx.fillStyle = `hsla(${c.h.toFixed(0)},25%,88%,${(alpha * 0.55).toFixed(3)})`;
         ctx.fillRect(cx * CELL + CELL / 2 - 2, cy * CELL + CELL / 2 - 2, 4, 4);
       }
 
@@ -81,10 +81,10 @@ export default function ReactiveGrid({ enabled = true }: { enabled?: boolean }) 
           const life = fade(now - c.t, TRAIL_MS), age = 1 - life;
           const hue = hueAt(now, i).toFixed(0);
           if (pass === 0) {
-            ctx.strokeStyle = `hsla(${hue},80%,60%,${(0.14 * life).toFixed(3)})`;
+            ctx.strokeStyle = `hsla(${hue},25%,85%,${(0.14 * life).toFixed(3)})`;
             ctx.lineWidth = MAX_W + 9 * age;
           } else {
-            ctx.strokeStyle = `hsla(${hue},85%,72%,${(0.75 * life * life).toFixed(3)})`;
+            ctx.strokeStyle = `hsla(${hue},20%,94%,${(0.75 * life * life).toFixed(3)})`;
             ctx.lineWidth = MAX_W * (0.6 + 0.9 * age);
           }
           ctx.beginPath();

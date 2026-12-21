@@ -10,7 +10,7 @@ export function fade(age: number, decay: number): number {
   return age >= decay ? 0 : 1 - age / decay;
 }
 
-/** Hue that drifts over time and along the trail, kept in a narrow cool band (blue to violet) to match the theme. */
+/** Hue that drifts over time and along the trail, kept in a narrow cool band (pale blue-white) to match the theme. */
 export function hueAt(now: number, index: number): number {
-  return 255 + 40 * Math.sin(now * 0.002 + index * 0.35);
+  return 215 + 25 * Math.sin(now * 0.002 + index * 0.35);
 }

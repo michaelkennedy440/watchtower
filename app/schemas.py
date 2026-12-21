@@ -109,6 +109,12 @@ class RegionStats(BaseModel):
     note: str
 
 
+class MonthStateRow(BaseModel):
+    period: str  # YYYY-MM of the indexed date (month-level for most records)
+    code: str  # USPS state code
+    count: int
+
+
 class CountRow(BaseModel):
     key: str | None
     count: int

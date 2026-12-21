@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { api, type Filters } from "../api/client";
 import { useAsync } from "../api/useAsync";
 import Globe, { type GlobeNode } from "../components/Globe";
+import TimelapseBar from "../components/TimelapseBar";
+import { buildEvents, type Frame } from "../lib/timelapse";
 import { ErrorNote, Label, Loading, Pill } from "../components/ui";
 import { fmtInt, fmtPct, yearRange } from "../lib/format";
 
@@ -34,6 +36,15 @@ export default function Observatory() {
         .map((r) => ({ code: r.code, name: r.name, count: r.count, lat: r.mean_latitude!, lon: r.mean_longitude! })),
     [regions.data],
   );
+  const monthRows = useAsync(() => api.byMonthState({}), "month-state");
+  const events = useMemo(() => buildEvents(monthRows.data ?? []), [monthRows.data]);
+  const names = useMemo(() => Object.fromEntries(nodes.map((n) => [n.code, n.name])), [nodes]);
+  const [lapse, setLapse] = useState<{ frame: Frame; fresh: string[]; key: number } | null>(null);
+  const shown: GlobeNode[] = useMemo(() => {
+    if (!lapse) return nodes;
+    return nodes.map((n) => ({ ...n, count: lapse.frame.counts.get(n.code) ?? 0 })).filter((n) => n.count > 0);
+  }, [nodes, lapse]);
+  const pulse = useMemo(() => (lapse ? { key: lapse.key, codes: lapse.fresh } : undefined), [lapse]);
   const top = (regions.data?.items ?? []).slice(0, 4);
   const sel = regions.data?.items.find((r) => r.code === selected) ?? null;
   const peak = stateYears.data?.reduce((a, b) => (b.count > a.count ? b : a), { key: "", count: 0 });
@@ -51,8 +62,8 @@ export default function Observatory() {
       <section className="relative flex-1 min-h-[600px] flex flex-col gap-gutter-md p-gutter-lg xl:block">
         <div className="xl:absolute xl:inset-0 flex flex-col items-center justify-center pointer-events-none">
           <div className="pointer-events-auto flex flex-col items-center">
-            <Globe nodes={nodes} selected={selected} onSelect={setSelected} />
-            <Label className="mt-gutter-xs text-center">DRAG TO ORBIT · STATE-LEVEL APPROXIMATIONS</Label>
+            <Globe nodes={shown} selected={selected} onSelect={setSelected} pulse={pulse} />
+            <Label className="mt-gutter-xs text-center">{lapse ? "NODES: RECORDS SO FAR · RINGS: NEWLY ADDED · STATE-LEVEL" : "DRAG TO ORBIT · STATE-LEVEL APPROXIMATIONS"}</Label>
             {regions.data && regions.data.items.length > 0 && nodes.length === 0 && (
               <p role="alert" className="font-label text-label-sm text-on-surface border border-outline-variant p-gutter-sm mt-gutter-sm max-w-sm">
                 The API is out of date: it returned no state coordinates, so the globe has nothing to plot. Restart the backend (uvicorn app.main:app) from the latest code.
@@ -127,6 +138,7 @@ export default function Observatory() {
             ))}
           </div>
         </div>
+        <TimelapseBar events={events} names={names} onFrame={(frame, fresh, count) => setLapse(frame ? { frame, fresh, key: count } : null)} />
         <div className="flex items-end gap-px h-14" role="img" aria-label="Bar chart of records per year">
           {(years.data ?? []).map((y) => {
             const yr = Number(y.key);

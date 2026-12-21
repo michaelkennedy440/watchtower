@@ -71,3 +71,32 @@ describe("trail hue", () => {
     expect(hueAt(2000, 0)).not.toBe(hueAt(1000, 0));
   });
 });
+
+import { buildEvents, frameAt } from "./timelapse";
+
+describe("timelapse", () => {
+  const rows = [
+    { period: "1951-02", code: "OH", count: 1 },
+    { period: "1950-11", code: "OH", count: 2 },
+    { period: "1951-02", code: "CA", count: 2 },
+  ];
+  const ev = buildEvents(rows);
+
+  it("expands counts into one entry per record, ordered by month then state", () => {
+    expect(ev.map((e) => `${e.period} ${e.code}`)).toEqual(["1950-11 OH", "1950-11 OH", "1951-02 CA", "1951-02 CA", "1951-02 OH"]);
+  });
+
+  it("reveals records cumulatively", () => {
+    const f = frameAt(ev, 4);
+    expect(f.total).toBe(4);
+    expect(f.counts.get("OH")).toBe(2);
+    expect(f.counts.get("CA")).toBe(2);
+    expect(f.latest).toEqual({ period: "1951-02", code: "CA" });
+    expect(frameAt(ev, 0).latest).toBeNull();
+    expect(frameAt(ev, 99).total).toBe(5);
+  });
+
+  it("handles no data", () => {
+    expect(buildEvents([])).toEqual([]);
+  });
+});

@@ -106,6 +106,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/stats/by-month-state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * By Month State
+         * @description Counts per month and US state for time-lapse views. Records with no resolved state are omitted here (see /by-region `unresolved`).
+         */
+        get: operations["by_month_state_stats_by_month_state_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/stats/by-shape": {
         parameters: {
             query?: never;
@@ -563,6 +583,15 @@ export interface components {
             ratio: number;
             /** Ratio Ci95 */
             ratio_ci95: number[];
+        };
+        /** MonthStateRow */
+        MonthStateRow: {
+            /** Period */
+            period: string;
+            /** Code */
+            code: string;
+            /** Count */
+            count: number;
         };
         /** PageOut */
         PageOut: {
@@ -1164,6 +1193,61 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CountRow"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    by_month_state_stats_by_month_state_get: {
+        parameters: {
+            query?: {
+                /** @description observed on/after (inclusive) */
+                start?: string | null;
+                /** @description observed on/before (inclusive) */
+                end?: string | null;
+                country?: string | null;
+                region?: string | null;
+                /** @description US state, USPS code e.g. OH */
+                state?: string | null;
+                shape?: string | null;
+                /** @description source name */
+                source?: string | null;
+                /** @description upstream archive within an aggregator source */
+                origin?: string | null;
+                /** @description seconds */
+                min_duration?: number | null;
+                /** @description seconds */
+                max_duration?: number | null;
+                min_lat?: number | null;
+                max_lat?: number | null;
+                min_lon?: number | null;
+                max_lon?: number | null;
+                /** @description include probable cross-source duplicates */
+                include_duplicates?: boolean;
+                /** @description include synthetic test sources */
+                include_synthetic?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonthStateRow"][];
                 };
             };
             /** @description Validation Error */

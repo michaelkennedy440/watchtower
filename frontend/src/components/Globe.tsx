@@ -14,11 +14,14 @@ interface Props {
   selected: string | null;
   onSelect: (code: string) => void;
   style?: CSSProperties;
+  /** Time-lapse: when `key` changes, the listed states emit a ring. */
+  pulse?: { key: number; codes: string[] };
 }
 
 const SIZE = 720;
 const R = SIZE * 0.42;
 const LAT0 = 28;
+const PULSE_MS = 900;
 
 const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
@@ -26,11 +29,18 @@ const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)
  * Orthographic dot-globe. Each node sits at the mean of a state's approximate (state-level) coordinates and is sized by
  * record count. Nodes are labels for states, not event locations.
  */
-export default function Globe({ nodes, selected, onSelect, style }: Props) {
+export default function Globe({ nodes, selected, onSelect, style, pulse }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const view = useRef({ lon0: -98, target: null as number | null, drag: null as null | { x: number; lon: number; moved: boolean } });
+  const starts = useRef(new Map<string, number>());
   const props = useRef({ nodes, selected, onSelect });
   props.current = { nodes, selected, onSelect };
+
+  useEffect(() => {
+    if (!pulse || reduceMotion()) return;
+    const now = performance.now();
+    for (const c of pulse.codes) starts.current.set(c, now);
+  }, [pulse?.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const sel = nodes.find((n) => n.code === selected);
@@ -95,6 +105,19 @@ export default function Globe({ nodes, selected, onSelect, style }: Props) {
         if (!p.visible) continue;
         const x = cx + p.x * R, y = cy - p.y * R, r = radius(n.count, max);
         const on = n.code === sc;
+        const born = starts.current.get(n.code);
+        if (born !== undefined) {
+          const k = (performance.now() - born) / PULSE_MS;
+          if (k >= 1) starts.current.delete(n.code);
+          else {
+            ctx.strokeStyle = `rgba(242,242,240,${(0.7 * (1 - k)).toFixed(3)})`;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(x, y, r + 3 + k * 22, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.lineWidth = 1;
+          }
+        }
         const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3);
         g.addColorStop(0, on ? "rgba(242,242,240,0.35)" : "rgba(184,185,190,0.18)");
         g.addColorStop(1, "rgba(0,0,0,0)");

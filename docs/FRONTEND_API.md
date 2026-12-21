@@ -192,3 +192,9 @@ Returns `{answer, model, grounded_in, notice}`. `grounded_in` lists the record i
 Documents are not sightings and have no structured event time or place. The store is empty until a source's terms are verified
 (see docs/DATA_SOURCES.md); `total_documents == 0` means "nothing loaded", and the UI says so. Synthetic test documents are hidden unless
 `include_synthetic=true`. The assistant also searches this store and cites matches as `[doc ID p.N]`.
+
+## Time-lapse feed
+
+`GET /stats/by-month-state` returns `[{period: "YYYY-MM", code: "OH", count: n}]` (same filters as other stats). Records with no single resolved state are
+omitted. The Observatory expands it to one entry per record and replays them in month order. Within a month the real order is unknown, so the UI orders by state
+code and says so.

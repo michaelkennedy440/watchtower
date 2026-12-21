@@ -6,7 +6,7 @@ from app.api.deps import SightingFilters, filters, get_db
 from app.api.sightings import apply_filters, attributions
 from app.geo import STATES
 from app.models import Sighting
-from app.schemas import CountRow, RegionRow, RegionStats, Summary
+from app.schemas import CountRow, MonthStateRow, RegionRow, RegionStats, Summary
 
 router = APIRouter(prefix="/stats")
 
@@ -39,6 +39,16 @@ def summary(f: SightingFilters = Depends(filters), db: Session = Depends(get_db)
 def by_year(f: SightingFilters = Depends(filters), db: Session = Depends(get_db)):
     rows = _group(db, f, func.strftime("%Y", Sighting.observed_at))  # PostgreSQL: extract(year ...)
     return sorted(rows, key=lambda r: r.key or "")
+
+
+@router.get("/by-month-state", response_model=list[MonthStateRow])
+def by_month_state(f: SightingFilters = Depends(filters), db: Session = Depends(get_db)):
+    """Counts per month and US state for time-lapse views. Records with no resolved state are omitted here (see /by-region `unresolved`)."""
+    month = func.strftime("%Y-%m", Sighting.observed_at)  # PostgreSQL: to_char(observed_at, 'YYYY-MM')
+    stmt = apply_filters(select(month, Sighting.state_code, func.count(Sighting.id)), f).where(
+        Sighting.country == "US", Sighting.state_code.is_not(None)
+    ).group_by(month, Sighting.state_code).order_by(month)
+    return [MonthStateRow(period=m, code=c, count=n) for m, c, n in db.execute(stmt).all()]
 
 
 @router.get("/by-shape", response_model=list[CountRow])

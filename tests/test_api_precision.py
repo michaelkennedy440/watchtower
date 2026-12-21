@@ -92,3 +92,12 @@ def test_region_mean_coordinates_and_identifier(uclient):
     ids = {i["source_record_id"] for i in uclient.get("/sightings").json()["items"]}
     assert "SYNTH-BB-1" in ids
     assert uclient.get("/meta").json()["coverage"]["field_completeness"]["coordinates"] >= 0
+
+
+def test_by_month_state_sums_to_resolved_us_records(client):
+    rows = client.get("/stats/by-month-state", params={"include_synthetic": True}).json()
+    regions = client.get("/stats/by-region", params={"include_synthetic": True}).json()
+    resolved = sum(r["count"] for r in regions["items"])
+    assert rows and sum(r["count"] for r in rows) == resolved
+    assert all(len(r["period"]) == 7 and len(r["code"]) == 2 for r in rows)
+    assert [r["period"] for r in rows] == sorted(r["period"] for r in rows)

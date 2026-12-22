@@ -145,3 +145,15 @@ policy-list page says nothing about reusing PURSUE files. Owner decision: do not
 loaded, and the documents store stays empty. Do not scrape. Possible later routes that need no contact: the National Archives' official catalog API for
 its UAP records (general NARA statement: "generally public domain," item-level exceptions possible), or reconsider if war.gov publishes a policy.
 
+Update 2026-12-22 (Public Use Notice of Limitations, DoW CIO site, pasted by the owner): this is the first published DoW reuse statement found. Key points:
+- It governs "Visual Information" (motion and still media), not PDF documents. It does not mention documents, bulk download or automated access.
+- "In general, DoW VI that are works of authorship prepared by U.S. Government employees as part of their official duties are not eligible for copyright protection in the United States."
+- "However, some of the DoW VI ... may be subject to copyright or other intellectual property rights owned by non-DoW parties, regardless of whether [it] is marked." Use outside what the notice authorizes risks liability to those owners.
+- No warranty; use is at the user's sole risk. Postings do not waive publicity or privacy rights of people portrayed.
+- Names, insignia and seals may be trademarks; no use in commerce without permission. Use must not imply endorsement. Users are "requested" to display: "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement."
+- "Commercial use" means advertising, marketing, promotion, solicitation or fundraising. A non-commercial research tool with no ads, sales or fundraising is outside that definition.
+Status: PARTIALLY SUPPORTIVE, NOT A LICENSE FOR THE FILES. Supports non-commercial reuse in principle and shows federal-employee works are generally not copyrighted, but it does not cover PDFs
+or automated download, and warns of third-party material. Owner decides whether to proceed under the conditions below; no files are loaded yet.
+Conditions if the owner proceeds: PDFs only (no audio, video or images); files downloaded by the owner in a browser, never scraped; skip any file with a visible third-party copyright or distribution
+restriction; show the non-endorsement line and credit "U.S. Department of War, PURSUE release N, with original link" wherever a document appears; local use only, no redistribution of the files; no DoW marks used as branding.
+

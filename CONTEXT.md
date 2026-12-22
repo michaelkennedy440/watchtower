@@ -39,7 +39,7 @@ Excluded at ingest with reasons: GEIPAN 2,719, Hatch 18,116, UK National Archive
 |---|---|
 | UAPDrop (Blue Book subset) | Verified, ingested. CC BY 4.0 covers the compilation only; required credit text is shown in the app. |
 | NUFORC | Prohibited without a signed written license (support@nuforc.org). Mirrors (Kaggle, GitHub, Hugging Face) also barred. Email drafted in DATA_SOURCES.md, **not sent**; needs name and email filled in. |
-| war.gov PURSUE releases (602 files, Releases 01-09) | **Not verified.** Site returns 403 to automated fetches. Need the Imagery Use / Web Policy text from war.gov read in a browser. Do not scrape. When verified, start with PDFs only (audio/video may be copyrighted). Page has day-level incident dates and places. |
+| war.gov PURSUE releases (602 files, Releases 01-09) | **Not verified, parked.** No published reuse terms found (Imagery Use leads to wma.mil with none; Web Policy 404s). Owner decided not to contact the PURSUE team. Do not scrape (403 to automated access). Page has day-level incident dates and places. Revisit only if war.gov publishes a policy or the owner changes the decision. |
 | NARA | General statement: "generally public domain," item-level exceptions possible. |
 | Hugging Face government-document compilations (`lilbeee/ufo`, `LightningRodLabs/war-gov-ufo-pursue-release-01`) | License "other", no rights statement. Use official files, not the copies or their machine-made `inferred_*` columns. |
 | Hugging Face NUFORC copies | No (see NUFORC). |
@@ -47,8 +47,8 @@ Excluded at ingest with reasons: GEIPAN 2,719, Hatch 18,116, UK National Archive
 Rule for any Hugging Face dataset: the uploader's tag is self-reported. Check the original owner's terms; a mirror cannot grant rights it does not hold.
 
 ## Open items, in priority order
-1. **Unblock war.gov:** paste the Imagery Use / Web Policy text from www.war.gov footer. If reuse is allowed, build a loader for the official file list (user downloads in a browser; loader reads from disk), match Blue Book case files to existing records to upgrade month-level dates to day-level.
-2. **Send the NUFORC email** (fill `[Your name]`, `[Your email]` in DATA_SOURCES.md). Real record-level explanation checks need a source with exact time and place.
+1. ~~Unblock war.gov~~ Parked by owner decision (see rights table). Documents store stays empty.
+2. **Send the NUFORC email** (owner has the final text; check for a reply from support@nuforc.org). Real record-level explanation checks need a source with exact time and place.
 3. **Reporting-volume model (not built):** Poisson regression in `notebooks/reporting_model.ipynb`, trained on Blue Book state-year-month counts, tested on held-out years, exporting coefficients to the API and a tab on Intelligence. It models reporting behavior, not the phenomena, and must say so. Needs optional deps `jupyter scikit-learn statsmodels`.
 4. Hugging Face datasets the user has seen before: user to paste names; check each against the rights rule above.
 5. Polish: loading skeletons and spacing on Archive / Intelligence / Sources; start script and CI; Archive search and CSV export; case dossier page; assistant streaming and model picker.

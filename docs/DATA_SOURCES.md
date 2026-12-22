@@ -139,22 +139,9 @@ incident date and a place (for example, Blue Book case files from July 1952). Th
 analysis", which is encouraging but is not a reuse license. It states no terms for copying or redistribution. Its footer links "Web Policy",
 "Imagery Use" and "Links Disclaimer"; those pages are still unread. Status stays NOT VERIFIED.
 
-Update 2026-12-22: the war.gov footer "Imagery Use" link leads to the War Media Agency homepage (wma.mil), which states no usage terms and
-returns 403 to automated fetches. Its "Web Policy" link returned 404 in the owner's browser. The CIO "Web and Social Media Policies" page the
-owner also pasted is a list of internal DoD policy references and says nothing about reusing PURSUE files. So no published reuse terms for the
-PURSUE files have been found. Next step: ask the PURSUE team in writing (use the Contact link in the war.gov footer for the address).
-Until a written answer or a published policy exists, status stays NOT VERIFIED and nothing is loaded.
-
-Draft request (fill in the name; send from the owner's own email):
-
-Subject: Question about reuse of PURSUE release files in a non-commercial research tool
-
-Hello, I'm [name], developer of WATCHTOWER, a free open-source tool (https://github.com/michaelkennedy440/watchtower) that organizes public UAP reports and checks them
-against conventional explanations. I'd like to load the PDF documents from the PURSUE releases at war.gov/UFO onto my own computer for full-text search and
-analysis, crediting the Department of War and linking to each original file. I haven't downloaded anything automatically. Could you confirm:
-1. Whether the PURSUE release files may be copied and used this way, and whether any files carry restrictions (third-party copyright, distribution limits).
-2. Whether I may use the release's file list (the CSV on the page) and the download links, and what rate or method you prefer.
-3. How you'd like the files credited.
-4. Whether audio and video files are covered the same way as the PDFs.
-I won't redistribute the files themselves; the repository contains code only. Thank you.
+Update 2026-12-22: no published reuse terms for the PURSUE files were found. The war.gov footer "Imagery Use" link leads to the War Media Agency
+homepage (wma.mil), which states no terms and returns 403 to automated fetches; its "Web Policy" link returned 404 in the owner's browser; the DoD CIO
+policy-list page says nothing about reusing PURSUE files. Owner decision: do not contact the PURSUE team. So war.gov stays NOT VERIFIED, nothing is
+loaded, and the documents store stays empty. Do not scrape. Possible later routes that need no contact: the National Archives' official catalog API for
+its UAP records (general NARA statement: "generally public domain," item-level exceptions possible), or reconsider if war.gov publishes a policy.
 
